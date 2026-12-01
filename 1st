@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d19">
+<title>WebMaker OS</title>
+<link rel="stylesheet" href="style.css?v=2026-12-01.1">
+</head>
+<body>
+
+<!-- STARTUP SCREEN -->
+<div id="bootScreen">
+  <div class="boot-content">
+    <div class="boot-logo">W<span>M</span></div>
+    <h1>WEBMAKER OS</h1>
+    <p>TOKYO AFTER DARK</p>
+    <div class="boot-track"><div id="bootProgress"></div></div>
+    <p id="bootStatus">Initializing system...</p>
+    <button id="bootButton">START SYSTEM</button>
+  </div>
+</div>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen" class="hidden">
+  <div class="lock-content">
+    <div id="lockClock" class="lock-clock">00:00</div>
+    <div id="lockDate"></div>
+    <h2>WebMaker OS</h2>
+    <button id="unlockButton">Unlock desktop</button>
+  </div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+
+  <div class="desktop-top">
+    <div class="brand">◈ WEBMAKER</div>
+    <div id="desktopDate"></div>
+  </div>
+
+  <!-- DESKTOP ICONS -->
+  <div id="desktopIcons">
+    <button class="desktop-icon" data-app="explorer">
+      <span>📁</span><small>Files</small>
+    </button>
+    <button class="desktop-icon" data-app="notepad">
+      <span>📝</span><small>Notepad</small>
+    </button>
+    <button class="desktop-icon" data-app="browser">
+      <span>🌐</span><small>Browser</small>
+    </button>
+    <button class="desktop-icon" data-app="games">
+      <span>🎮</span><small>Game Center</small>
+    </button>
+    <button class="desktop-icon" data-app="settings">
+      <span>⚙️</span><small>Settings</small>
+    </button>
+    <button class="desktop-icon" data-app="recycle">
+      <span>🗑️</span><small>Recycle Bin</small>
+    </button>
+  </div>
+
+  <!-- WIDGETS -->
+  <div class="widget-panel">
+    <div class="widget" id="clockWidget">
+      <div class="widget-label">LOCAL TIME</div>
+      <div id="clock" class="widget-clock">00:00</div>
+      <div id="date"></div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-label">TOKYO / YOUR CITY</div>
+      <div id="weather">Weather not loaded</div>
+      <input id="weatherCity" placeholder="Enter city">
+      <button id="weatherButton">Get weather</button>
+    </div>
+  </div>
+
+  <!-- WINDOWS -->
+  <div id="windowLayer"></div>
+
+  <!-- NOTIFICATION AREA -->
+  <div id="notificationArea"></div>
+
+  <!-- UPDATE NOTICE -->
+  <div id="updateNotice" class="hidden">
+    A WebMaker update is ready.
+    <button id="updateButton">Reload now</button>
+    <button id="dismissUpdate">Later</button>
+  </div>
+
+  <!-- CONTEXT MENU -->
+  <div id="contextMenu" class="hidden">
+    <button data-action="refresh">Refresh desktop</button>
+    <button data-action="notepad">New text document</button>
+    <button data-action="settings">Personalize</button>
+    <button data-action="lock">Lock screen</button>
+  </div>
+
+  <!-- TASKBAR -->
+  <footer id="taskbar">
+    <button id="startButton" class="task-button">
+      <span class="start-symbol">◈</span>
+    </button>
+
+    <div id="taskApps"></div>
+
+    <div class="task-spacer"></div>
+
+    <button id="notificationButton" class="task-button">🔔</button>
+    <button id="desktopSwitcher" class="task-button">▦</button>
+
+    <div class="task-clock">
+      <div id="taskTime">00:00</div>
+      <small id="taskDate"></small>
+    </div>
+  </footer>
+
+  <!-- START MENU -->
+  <div id="startMenu" class="hidden">
+    <div class="start-header">
+      <div class="start-avatar">W</div>
+      <div>
+        <strong>WebMaker OS</strong>
+        <small>Tokyo Edition</small>
+      </div>
+    </div>
+
+    <input id="appSearch" placeholder="Search applications...">
+
+    <div class="start-apps">
+      <button data-app="explorer">📁 File Explorer</button>
+      <button data-app="notepad">📝 Notepad</button>
+      <button data-app="calculator">🧮 Calculator</button>
+      <button data-app="images">🖼️ Image Viewer</button>
+      <button data-app="media">🎵 Media Player</button>
+      <button data-app="pdf">📄 PDF Reader</button>
+      <button data-app="browser">🌐 Web Browser</button>
+      <button data-app="games">🎮 Game Center</button>
+      <button data-app="store">🛍️ App Store</button>
+      <button data-app="settings">⚙️ Settings</button>
+      <button data-app="terminal">⌨️ Terminal</button>
+      <button data-app="recycle">🗑️ Recycle Bin</button>
+    </div>
+
+    <div class="start-footer">
+      <span>WEBMAKER OS</span>
+      <button id="lockButton">🔒 Lock</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION CENTER -->
+  <div id="notificationCenter" class="hidden">
+    <h3>Notifications</h3>
+    <div id="notificationList">No new notifications.</div>
+    <button id="clearNotifications">Clear all</button>
+  </div>
+
+  <!-- DESKTOP SWITCHER -->
+  <div id="desktopMenu" class="hidden">
+    <h3>Virtual desktops</h3>
+    <div id="desktopList"></div>
+    <button id="addDesktop">+ New desktop</button>
+  </div>
+
+</div>
+
+<!-- HIDDEN FILE INPUTS -->
+<input type="file" id="fileInput" multiple hidden>
+<input type="file" id="folderInput" webkitdirectory multiple hidden>
+<input type="file" id="wallpaperInput" accept="image/*" hidden>
+
+<script src="script.js?v=2026-12-01.1"></script>
+</body>
+</html>
